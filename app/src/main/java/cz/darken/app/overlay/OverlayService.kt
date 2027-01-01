@@ -6,13 +6,10 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.view.Gravity
 import android.view.View
-import android.view.WindowManager
 import androidx.core.content.getSystemService
 import cz.darken.app.MainActivityHolder
 import cz.darken.app.timer.OverlayTimerScheduler
@@ -35,8 +32,7 @@ class OverlayService : Service() {
     private var settings = PreferencesRepository.OverlaySettings()
     private data class Command(val intent: Intent?, val startId: Int)
     private val commands = Channel<Command>(Channel.UNLIMITED)
-    private var windowManager: WindowManager? = null
-    private var overlayView: View? = null
+    private val window = DimmingWindow(this)
     private var currentDimLevel: Int = PreferencesRepository.FALLBACK_DEFAULT
     private var pressedCellId: Int? = null
     private var highlightPhase = OverlayNotificationFactory.HighlightPhase.NONE
@@ -50,11 +46,14 @@ class OverlayService : Service() {
         preferences = PreferencesRepository(applicationContext)
         activeInstance = this
         serviceScope.launch {
+            SystemBarAccessibilityService.connection.collect { applyOverlayAppearance() }
+        }
+        serviceScope.launch {
             try {
                 preferences.overlaySettings.collect { updated ->
                     settings = updated
                     settingsReady.complete(Unit)
-                    if (overlayView != null) {
+                    if (window.isShowing) {
                         applyOverlayAppearance()
                         refreshNotification()
                     }
@@ -103,7 +102,7 @@ class OverlayService : Service() {
             }
             ACTION_UPDATE -> {
                 val level = intent.getIntExtra(EXTRA_DIM_LEVEL, settings.defaultDimLevel)
-                if (overlayView == null) {
+                if (!window.isShowing) {
                     // A delayed slider or notification command must not restart dimming.
                     stopSelf(startId)
                 } else {
@@ -112,7 +111,7 @@ class OverlayService : Service() {
                 return
             }
             ACTION_ADJUST -> {
-                if (overlayView == null) {
+                if (!window.isShowing) {
                     stopSelf(startId)
                     return
                 }
@@ -125,7 +124,7 @@ class OverlayService : Service() {
                 val level = intent?.getIntExtra(EXTRA_DIM_LEVEL, settings.defaultDimLevel)
                     ?: settings.defaultDimLevel
                 ensureOverlay(level)
-                if (overlayView != null) startForeground(NOTIFICATION_ID, buildNotification())
+                if (window.isShowing) startForeground(NOTIFICATION_ID, buildNotification())
                 return
             }
         }
@@ -135,8 +134,8 @@ class OverlayService : Service() {
         commands.close()
         serviceScope.cancel()
         cancelHighlightAnimation()
-        if (overlayView != null || OverlayStateStore.state.value.isRunning) {
-            removeOverlay()
+        if (window.isShowing || OverlayStateStore.state.value.isRunning) {
+            window.close()
             notifyOverlayStopped()
         }
         activeInstance = null
@@ -153,7 +152,7 @@ class OverlayService : Service() {
         pressedCellId = null
         highlightPhase = OverlayNotificationFactory.HighlightPhase.NONE
         if (startId == null) serviceScope.cancel()
-        removeOverlay()
+        window.close()
         stopForeground(STOP_FOREGROUND_REMOVE)
         if (startId == null) stopSelf() else stopSelf(startId)
         notifyOverlayStopped()
@@ -165,87 +164,31 @@ class OverlayService : Service() {
     }
 
     private fun ensureOverlay(dimLevel: Int) {
-        if (overlayView == null) {
-            showOverlay(dimLevel)
-        } else {
-            setDimLevel(dimLevel)
-        }
+        val starting = !window.isShowing
+        currentDimLevel = dimLevel.coerceIn(PreferencesRepository.MIN_DIM, PreferencesRepository.MAX_DIM)
+        if (!renderOverlay()) return
+        OverlayStateStore.active(currentDimLevel)
+        if (starting) OverlayUiSync.notifyOverlayStateChanged(this)
     }
 
     private fun setDimLevel(dimLevel: Int) {
-        currentDimLevel = dimLevel.coerceIn(PreferencesRepository.MIN_DIM, PreferencesRepository.MAX_DIM)
-        OverlayStateStore.active(currentDimLevel)
-        applyOverlayAppearance()
+        ensureOverlay(dimLevel)
         refreshNotification()
     }
 
-    private fun showOverlay(dimLevel: Int) {
-        currentDimLevel = dimLevel.coerceIn(PreferencesRepository.MIN_DIM, PreferencesRepository.MAX_DIM)
-
-        val wm = getSystemService<WindowManager>() ?: run {
-            tearDown()
-            return
-        }
-        windowManager = wm
-
-        val view = View(this).apply {
-            setBackgroundColor(settings.tintArgb)
-        }
-
-        val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT,
-        ).apply {
-            alpha = OverlayOpacity.alpha(
-                currentDimLevel,
-                suspended = previewSuspended,
-            )
-            gravity = Gravity.TOP or Gravity.START
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-        }
-
-        try {
-            wm.addView(view, params)
-        } catch (_: SecurityException) {
-            tearDown()
-            return
-        } catch (_: WindowManager.BadTokenException) {
-            tearDown()
-            return
-        }
-        overlayView = view
-        OverlayStateStore.active(currentDimLevel)
-        OverlayUiSync.notifyOverlayStateChanged(this)
-    }
-
     private fun applyOverlayAppearance() {
-        val argb = settings.tintArgb
-        val view = overlayView ?: return
-        view.setBackgroundColor(argb)
-        val params = view.layoutParams as WindowManager.LayoutParams
-        val alpha = OverlayOpacity.alpha(currentDimLevel, suspended = previewSuspended)
-        if (params.alpha != alpha) {
-            params.alpha = alpha
-            windowManager?.updateViewLayout(view, params)
-        }
+        if (window.isShowing) renderOverlay()
     }
 
-    private fun removeOverlay() {
-        overlayView?.let { view ->
-            windowManager?.removeView(view)
-        }
-        overlayView = null
-        windowManager = null
+    private fun renderOverlay(): Boolean {
+        val alpha = OverlayOpacity.alpha(currentDimLevel, suspended = previewSuspended)
+        if (window.render(settings.tintArgb, alpha)) return true
+        tearDown()
+        return false
     }
 
     private fun refreshNotification() {
-        if (overlayView == null) return
+        if (!window.isShowing) return
         val manager = getSystemService<NotificationManager>() ?: return
         manager.notify(NOTIFICATION_ID, buildNotification())
     }

@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
@@ -25,6 +26,7 @@ import cz.darken.app.overlay.ColorPreviewOverlay
 import cz.darken.app.overlay.OverlayLauncher
 import cz.darken.app.overlay.OverlayService
 import cz.darken.app.overlay.OverlayStateStore
+import cz.darken.app.overlay.SystemBarAccessibilityService
 import cz.darken.app.tile.QsTilePlacement
 import cz.darken.app.ui.CustomColorDialog
 import cz.darken.app.ui.DarkenTheme
@@ -36,6 +38,7 @@ import cz.darken.app.timer.OverlayTimerScheduler
 import cz.darken.app.timer.OverlayTimer
 import cz.darken.app.ui.TimerDialog
 import cz.darken.app.ui.SettingsDialog
+import cz.darken.app.ui.SystemBarsDisclosure
 import cz.darken.app.ui.SystemPermissionsDialog
 import cz.darken.app.util.PermissionIntents
 import cz.darken.app.widget.WidgetPlacement
@@ -67,6 +70,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         preferences = PreferencesRepository(applicationContext)
         colorPreview = ColorPreviewOverlay(this)
+        lifecycleScope.launch {
+            SystemBarAccessibilityService.connection.collect { colorPreview.refreshHost() }
+        }
 
         if (savedInstanceState?.getBoolean(KEY_OVERLAY_DISABLED_BY_USER, false) == true) {
             overlayDisabledByUser = true
@@ -113,6 +119,8 @@ class MainActivity : AppCompatActivity() {
             var snackbarMessage by remember { mutableStateOf<String?>(null) }
             val overlayState by OverlayStateStore.state.collectAsStateWithLifecycle()
             val overlayOn = overlayState.isRunning
+            val barService by SystemBarAccessibilityService.connection.collectAsStateWithLifecycle()
+            var showBarsDisclosure by rememberSaveable { mutableStateOf(false) }
             val permissionsOpen by showPermissionsDialog
             val settingsOpen by showSettingsDialog
             val refreshKey by permissionRefreshKey
@@ -161,6 +169,10 @@ class MainActivity : AppCompatActivity() {
                 @Suppress("UNUSED_VARIABLE")
                 val triggerRefresh = refreshKey
                 SystemPermissionsDialog(
+                    systemBarsEnabled = barService != null,
+                    onAccessibilityClick = {
+                        if (barService == null) showBarsDisclosure = true else openAccessibilitySettings()
+                    },
                     overlayGranted = canDrawOverlays(),
                     notificationsEnabled = NotificationManagerCompat.from(this).areNotificationsEnabled(),
                     batteryUnrestricted = batteryUnrestricted(),
@@ -247,6 +259,10 @@ class MainActivity : AppCompatActivity() {
                 SettingsDialog(
                     language = appLanguage,
                     autoStartOnLaunch = autoStartOnLaunch,
+                    systemBarsEnabled = barService != null,
+                    onSystemBarsChange = { enable ->
+                        if (enable) showBarsDisclosure = true else barService?.disableSelf()
+                    },
                     notificationMode = notificationMode,
                     showNotificationWarning = !interactiveNotificationsEnabled && !notificationWarningHidden,
                     onOpenNotificationSettings = {
@@ -295,6 +311,18 @@ class MainActivity : AppCompatActivity() {
                         }
                     },
                 )
+            }
+
+            if (showBarsDisclosure) {
+                DarkenTheme {
+                    SystemBarsDisclosure(
+                        onContinue = {
+                            showBarsDisclosure = false
+                            openAccessibilitySettings()
+                        },
+                        onDismiss = { showBarsDisclosure = false },
+                    )
+                }
             }
 
             DarkenTheme {
@@ -486,6 +514,10 @@ class MainActivity : AppCompatActivity() {
             "mailto:${getString(R.string.contact_email)}".toUri(),
         )
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    private fun openAccessibilitySettings() {
+        openSystemSettings { PermissionIntents.openAccessibilitySettings(this) }
     }
 
     private fun canDrawOverlays(): Boolean = PermissionIntents.canDrawOverlays(this)

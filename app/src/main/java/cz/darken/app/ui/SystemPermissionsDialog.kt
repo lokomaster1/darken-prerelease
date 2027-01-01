@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,6 +25,8 @@ fun SystemPermissionsDialog(
     overlayGranted: Boolean,
     notificationsEnabled: Boolean,
     batteryUnrestricted: Boolean,
+    systemBarsEnabled: Boolean,
+    onAccessibilityClick: () -> Unit,
     onOverlayClick: () -> Unit,
     onNotificationsClick: () -> Unit,
     onBatteryClick: () -> Unit,
@@ -36,7 +40,10 @@ fun SystemPermissionsDialog(
         textContentColor = DarkenPalette.TextMuted,
         title = { Text(stringResource(R.string.permissions_dialog_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 Text(
                     text = stringResource(R.string.permissions_dialog_hint),
                     style = MaterialTheme.typography.bodySmall,
@@ -49,6 +56,18 @@ fun SystemPermissionsDialog(
                 )
                 Text(
                     text = stringResource(R.string.permission_overlay_fallback),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = DarkenPalette.TextMuted,
+                    modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+                )
+                PermissionRow(
+                    label = stringResource(R.string.system_bars_permission),
+                    granted = systemBarsEnabled,
+                    missingStatus = R.string.permission_status_optional,
+                    onClick = onAccessibilityClick,
+                )
+                Text(
+                    text = stringResource(R.string.system_bars_permission_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = DarkenPalette.TextMuted,
                     modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
@@ -112,4 +131,31 @@ private fun PermissionRow(
             )
         }
     }
+}
+
+@Composable
+fun SystemBarsDisclosure(onContinue: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = DarkenPalette.NavyCard,
+        titleContentColor = DarkenPalette.TextPrimary,
+        textContentColor = DarkenPalette.TextMuted,
+        title = { Text(stringResource(R.string.system_bars_title)) },
+        text = {
+            Text(
+                text = stringResource(R.string.system_bars_disclosure, stringResource(R.string.app_name)),
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onContinue) {
+                Text(stringResource(R.string.system_bars_open), color = DarkenPalette.Gold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.settings_cancel), color = DarkenPalette.TextMuted)
+            }
+        },
+    )
 }

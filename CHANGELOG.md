@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.7
+
+- Added optional dimming of the status and navigation bars through an accessibility service.
+- Added an explanation before enabling accessibility access and an optional entry in System permissions.
+- Improved permission ordering and guidance for special access.
+- Shared filter rendering between normal dimming and color previews, with fallback when the extended overlay is unavailable.
+
 ## 1.3.6
 
 - Added scheduled dimming startup and shutdown, with optional daily repetition.

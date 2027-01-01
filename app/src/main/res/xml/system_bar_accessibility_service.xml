@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rendering only. No event subscriptions or access to other windows. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/system_bars_description"
+    android:accessibilityFeedbackType="feedbackVisual"
+    android:canRetrieveWindowContent="false"
+    android:canTakeScreenshot="false"
+    android:canPerformGestures="false"
+    android:canRequestFilterKeyEvents="false" />

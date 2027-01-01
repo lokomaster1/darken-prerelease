@@ -78,6 +78,10 @@ object PermissionIntents {
         appDetailsSettings(context),
     )
 
+    fun openAccessibilitySettings(context: Context): Boolean = openFirstAvailable(
+        context, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), Intent(Settings.ACTION_SETTINGS),
+    )
+
     fun openExactAlarmSettings(context: Context): Boolean = openFirstAvailable(
         context,
         Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()),

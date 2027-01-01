@@ -23,6 +23,14 @@
     <string name="settings_title">设置</string>
     <string name="settings_language">语言</string>
     <string name="settings_behavior">行为</string>
+    <string name="system_bars_title">同时调暗系统栏</string>
+    <string name="system_bars_hint">使用可选的无障碍服务。关闭此选项也会停用该服务。</string>
+    <string name="system_bars_permission">系统栏调暗无障碍服务</string>
+    <string name="system_bars_permission_hint">可选，用于覆盖状态栏和导航栏。还需要在系统设置中单独启用无障碍特殊访问权限。</string>
+    <string name="system_bars_open">打开无障碍设置</string>
+    <string name="system_bars_description">将屏幕滤镜扩展到状态栏和导航栏。此服务不会读取屏幕内容、截屏或控制其他应用。</string>
+    <string name="system_bars_disclosure">Android 会请求授予范围较广的无障碍权限。如需调暗状态栏和导航栏，请在无障碍设置中选择 %1$s 并开启服务。\n\n滤镜也可能覆盖键盘、通知和系统对话框。覆盖范围因设备而异。\n\n此服务仅用于绘制滤镜，不会读取屏幕内容、记录触摸操作或控制其他应用。即使停止调暗屏幕，服务仍会保持启用，直到您关闭此开关。</string>
+    <string name="system_bars_fallback">无法覆盖系统栏。已改用标准滤镜。</string>
     <string name="settings_auto_start">打开应用时自动开启</string>
     <string name="settings_auto_start_hint">授予所需权限后，每次打开 Darken 都会自动开启屏幕滤镜。</string>
     <string name="settings_notification">通知</string>
@@ -76,7 +84,7 @@
     <string name="notification_text">屏幕滤镜正在调暗显示</string>
     <string name="notification_text_level">变暗强度：%1$d %%</string>
     <string name="privacy_title">隐私政策</string>
-    <string name="privacy_updated">最近更新：2026 年 5 月</string>
+    <string name="privacy_updated">最近更新：2026 年 12 月</string>
     <string name="privacy_accept">我已了解</string>
     <string name="privacy_close">关闭</string>
     <string name="privacy_section_summary_title">摘要</string>
@@ -88,7 +96,7 @@
     <string name="privacy_section_network_title">网络</string>
     <string name="privacy_section_network_body">应用不请求互联网访问权限，无法上传或下载数据。您手动打开的链接（例如设置中的 GitHub 或电子邮件）由浏览器或邮件应用处理，不经过 Darken。</string>
     <string name="privacy_section_permissions_title">权限</string>
-    <string name="privacy_section_permissions_body">在其他应用上层显示：用于绘制屏幕滤镜。通知（Android 13 及更高版本）：可选，用于显示 Darken 通知和变暗强度控件。忽略电池优化：可选，降低系统停止服务的可能性。Darken 只使用调暗屏幕所需的权限；您可以在系统设置中查看或撤销权限。</string>
+    <string name="privacy_section_permissions_body">在其他应用上层显示：用于绘制屏幕滤镜。通知（Android 13 及更高版本）：可选，用于显示 Darken 通知和变暗强度控件。忽略电池优化：可选，降低系统停止服务的可能性。Darken 只使用调暗屏幕所需的权限；您可以在系统设置中查看或撤销权限。\n\n可选无障碍服务 – 将屏幕滤镜扩展到状态栏和导航栏。此服务不会读取屏幕内容、截屏或控制其他应用。</string>
     <string name="privacy_section_third_party_title">第三方库</string>
     <string name="privacy_section_third_party_body">应用使用随 APK 一同提供的标准 Android 开源库，例如 AndroidX 和 Jetpack Compose。这些库在设备本地运行，Darken 不会用它们收集数据。</string>
     <string name="privacy_section_contact_title">联系与源代码</string>

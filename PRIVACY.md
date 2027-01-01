@@ -1,6 +1,6 @@
 # Darken — Privacy Policy
 
-**Last updated:** May 2026  
+**Last updated:** December 2026
 **Contact:** diskus.barge163@simplelogin (dot) com  
 **Source:** https://github.com/lokomaster1/darken
 
@@ -22,6 +22,7 @@ Settings are saved locally only (default dimming level, filter color, language, 
 | Permission | Why |
 |------------|-----|
 | Display over other apps | Draw the dimming overlay |
+| Accessibility service (optional) | Extend the filter over system bars. The service does not subscribe to accessibility events, read window content, take screenshots or perform gestures. |
 | Notifications (Android 13+) | Optional. Show Darken’s notification and dimming controls |
 | Battery optimization (optional) | Reduce risk of the system stopping the service |
 

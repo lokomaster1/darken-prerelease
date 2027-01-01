@@ -21,11 +21,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -49,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -65,6 +68,8 @@ private val SettingsDialogHeightFraction = 0.80f
 fun SettingsDialog(
     language: String,
     autoStartOnLaunch: Boolean,
+    systemBarsEnabled: Boolean,
+    onSystemBarsChange: (Boolean) -> Unit,
     notificationMode: String,
     showNotificationWarning: Boolean,
     onOpenNotificationSettings: () -> Unit,
@@ -143,33 +148,17 @@ fun SettingsDialog(
                     )
 
                     SectionTitle(stringResource(R.string.settings_behavior))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_auto_start),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = DarkenPalette.TextPrimary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = autoStartOnLaunch,
-                            onCheckedChange = onAutoStartChange,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = DarkenPalette.TextPrimary,
-                                checkedTrackColor = DarkenPalette.Gold,
-                                uncheckedThumbColor = DarkenPalette.TextMuted,
-                                uncheckedTrackColor = DarkenPalette.NavyTrack,
-                            ),
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.settings_auto_start_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DarkenPalette.TextMuted,
-                        modifier = Modifier.padding(top = 2.dp),
+                    BehaviorSwitch(
+                        label = stringResource(R.string.settings_auto_start),
+                        hint = stringResource(R.string.settings_auto_start_hint),
+                        checked = autoStartOnLaunch,
+                        onChange = onAutoStartChange,
+                    )
+                    BehaviorSwitch(
+                        label = stringResource(R.string.system_bars_title),
+                        hint = stringResource(R.string.system_bars_hint),
+                        checked = systemBarsEnabled,
+                        onChange = onSystemBarsChange,
                     )
 
                     HorizontalDivider(
@@ -523,4 +512,44 @@ private fun SettingsLink(
             color = DarkenPalette.TextMuted,
         )
     }
+}
+
+@Composable
+private fun BehaviorSwitch(
+    label: String,
+    hint: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = DarkenPalette.TextPrimary,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = DarkenPalette.TextPrimary,
+                checkedTrackColor = DarkenPalette.Gold,
+                uncheckedThumbColor = DarkenPalette.TextMuted,
+                uncheckedTrackColor = DarkenPalette.NavyTrack,
+            ),
+        )
+    }
+    Text(
+        text = hint,
+        style = MaterialTheme.typography.bodySmall,
+        color = DarkenPalette.TextMuted,
+        modifier = Modifier.padding(top = 2.dp),
+    )
 }

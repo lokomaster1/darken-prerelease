@@ -27,6 +27,14 @@
     <string name="settings_title">Nastavení</string>
     <string name="settings_language">Jazyk</string>
     <string name="settings_behavior">Chování</string>
+    <string name="system_bars_title">Ztmavit i systémové lišty</string>
+    <string name="system_bars_hint">Využívá volitelnou službu zpřístupnění. Vypnutím této volby vypnete i službu.</string>
+    <string name="system_bars_permission">Zpřístupnění pro systémové lišty</string>
+    <string name="system_bars_permission_hint">Volitelné pro překrytí stavové a navigační lišty. Vyžaduje také speciální přístup ke zpřístupnění, který povolíte samostatně v nastavení systému.</string>
+    <string name="system_bars_open">Otevřít nastavení zpřístupnění</string>
+    <string name="system_bars_description">Rozšíří filtr na stavovou a navigační lištu. Služba nečte obsah obrazovky, nepořizuje snímky ani neovládá jiné aplikace.</string>
+    <string name="system_bars_disclosure">Android vás požádá o udělení rozsáhlých oprávnění. Pokud chcete ztmavit i stavovou a navigační lištu, vyberte v nastavení zpřístupnění %1$s a zapněte službu.\n\nFiltr může překrýt i klávesnici, oznámení a systémové dialogy. Rozsah se liší podle zařízení.\n\nSlužba pouze vykresluje filtr. Nečte obsah obrazovky, nezaznamenává dotyky ani neovládá jiné aplikace. Zůstává povolená i při vypnutém ztmavení, dokud tento přepínač nevypnete.</string>
+    <string name="system_bars_fallback">Systémové lišty se nepodařilo překrýt. Používá se běžný filtr.</string>
     <string name="settings_auto_start">Automaticky zapnout při otevření aplikace</string>
     <string name="settings_auto_start_hint">Po povolení a nastavení oprávnění se překrytí zapne samo při každém otevření Darken.</string>
     <string name="settings_notification">Oznámení</string>
@@ -86,7 +94,7 @@
     <string name="notification_text_level">Stmavení: %1$d %%</string>
 
     <string name="privacy_title">Zásady ochrany soukromí</string>
-    <string name="privacy_updated">Poslední aktualizace: květen 2026</string>
+    <string name="privacy_updated">Poslední aktualizace: prosinec 2026</string>
     <string name="privacy_accept">Rozumím</string>
     <string name="privacy_close">Zavřít</string>
     <string name="privacy_section_summary_title">Shrnutí</string>
@@ -98,7 +106,7 @@
     <string name="privacy_section_network_title">Síť</string>
     <string name="privacy_section_network_body">Aplikace nevyžaduje přístup k internetu. Nemůže nahrávat ani stahovat data. Odkazy, které otevřete ručně (např. GitHub nebo e-mail z nastavení), řeší váš prohlížeč nebo poštovní klient mimo Darken.</string>
     <string name="privacy_section_permissions_title">Oprávnění</string>
-    <string name="privacy_section_permissions_body">Zobrazovat přes ostatní aplikace: nutné pro vykreslení stmavující vrstvy. Oznámení (Android 13 a novější): volitelná pro zobrazení oznámení Darkenu a ovládání stmavení. Výjimka z úspory baterie: volitelné doporučení, aby systém službu méně ukončoval. Darken používá jen to, co potřebuje ke stmavení; oprávnění můžete kdykoli změnit v nastavení systému.</string>
+    <string name="privacy_section_permissions_body">Zobrazovat přes ostatní aplikace: nutné pro vykreslení stmavující vrstvy. Oznámení (Android 13 a novější): volitelná pro zobrazení oznámení Darkenu a ovládání stmavení. Výjimka z úspory baterie: volitelné doporučení, aby systém službu méně ukončoval. Darken používá jen to, co potřebuje ke stmavení; oprávnění můžete kdykoli změnit v nastavení systému.\n\nVolitelná služba zpřístupnění – Rozšíří filtr na stavovou a navigační lištu. Služba nečte obsah obrazovky, nepořizuje snímky ani neovládá jiné aplikace.</string>
     <string name="privacy_section_third_party_title">Knihovny třetích stran</string>
     <string name="privacy_section_third_party_body">Aplikace používá standardní open-source knihovny Androidu (např. AndroidX, Jetpack Compose) v APK. Běží lokálně v zařízení a Darken je nepoužívá ke sběru dat.</string>
     <string name="privacy_section_contact_title">Kontakt a zdrojový kód</string>

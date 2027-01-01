@@ -28,6 +28,14 @@
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_behavior">Behavior</string>
+    <string name="system_bars_title">Dim system bars too</string>
+    <string name="system_bars_hint">Uses an optional accessibility service. Turning this off also disables the service.</string>
+    <string name="system_bars_permission">Accessibility for system bars</string>
+    <string name="system_bars_permission_hint">Optional, for covering the status and navigation bars. Also requires special accessibility access, enabled separately in system settings.</string>
+    <string name="system_bars_open">Open accessibility settings</string>
+    <string name="system_bars_description">Extends the screen filter to the status and navigation bars. It does not read screen content, take screenshots or control other apps.</string>
+    <string name="system_bars_disclosure">Android will ask you to grant broad accessibility access. Select %1$s and enable its service only if you want to dim the status and navigation bars.\n\nThe filter can also cover the keyboard, notifications and system dialogs. Coverage varies by device.\n\nThe service only draws the filter. It does not read screen content, record taps or control other apps. It stays enabled between dimming sessions until you turn this switch off.</string>
+    <string name="system_bars_fallback">System bars could not be covered. Using the standard filter.</string>
     <string name="settings_auto_start">Auto-enable when opening the app</string>
     <string name="settings_auto_start_hint">After permissions are set, overlay turns on each time you open Darken.</string>
     <string name="settings_notification">Notification</string>
@@ -87,7 +95,7 @@
     <string name="notification_text_level">Dimming: %1$d %%</string>
 
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_updated">Last updated: May 2026</string>
+    <string name="privacy_updated">Last updated: December 2026</string>
     <string name="privacy_accept">I understand</string>
     <string name="privacy_close">Close</string>
     <string name="privacy_section_summary_title">Summary</string>
@@ -99,7 +107,7 @@
     <string name="privacy_section_network_title">Network</string>
     <string name="privacy_section_network_body">The app does not request Internet access. It cannot upload or download data. Links you open manually (e.g. GitHub or email from Settings) are handled by your browser or mail app, outside Darken.</string>
     <string name="privacy_section_permissions_title">Permissions</string>
-    <string name="privacy_section_permissions_body">Display over other apps: required to draw the dimming overlay. Notifications (Android 13+): optional, for showing Darken’s notification and controls. Battery optimization exemption: optional recommendation so the system is less likely to stop the service. Darken uses only what it needs to dim the screen; you can review or revoke permissions in system settings.</string>
+    <string name="privacy_section_permissions_body">Display over other apps: required to draw the dimming overlay. Notifications (Android 13+): optional, for showing Darken’s notification and controls. Battery optimization exemption: optional recommendation so the system is less likely to stop the service. Darken uses only what it needs to dim the screen; you can review or revoke permissions in system settings.\n\nOptional accessibility service – Extends the screen filter to the status and navigation bars. It does not read screen content, take screenshots or control other apps.</string>
     <string name="privacy_section_third_party_title">Third-party libraries</string>
     <string name="privacy_section_third_party_body">The app uses standard Android open-source libraries (e.g. AndroidX, Jetpack Compose) shipped with the APK. They run locally on your device and are not used by Darken to collect data.</string>
     <string name="privacy_section_contact_title">Contact &amp; source code</string>
