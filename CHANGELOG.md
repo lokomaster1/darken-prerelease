@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.8
+
+- Added a one-time notice for existing users about optional system-bar accessibility access.
+- Added an online illustrated guide and Android 13 demonstration walkthrough, opened in the browser.
+- Refined the Manage permissions button and its alignment with timer and settings controls.
+- Clarified optional accessibility access and Android 13+ notification permissions.
+
 ## 1.3.7
 
 - Added optional dimming of the status and navigation bars through an accessibility service.

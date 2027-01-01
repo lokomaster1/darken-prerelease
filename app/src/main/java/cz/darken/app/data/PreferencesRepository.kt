@@ -180,6 +180,23 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun autoStartOnLaunchEnabled(): Boolean = autoStartOnLaunch.first()
 
+    val systemBarsNoticePending: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[KEY_SYSTEM_BARS_NOTICE_HANDLED] == false
+    }.distinctUntilChanged()
+
+    /** Existing users get a one-time notice; new installs discover the option in Settings. */
+    suspend fun prepareSystemBarsNotice() {
+        context.dataStore.edit { prefs ->
+            if (!prefs.contains(KEY_SYSTEM_BARS_NOTICE_HANDLED)) {
+                prefs[KEY_SYSTEM_BARS_NOTICE_HANDLED] = prefs[KEY_PRIVACY_ACK] != true
+            }
+        }
+    }
+
+    suspend fun acknowledgeSystemBarsNotice() {
+        context.dataStore.edit { prefs -> prefs[KEY_SYSTEM_BARS_NOTICE_HANDLED] = true }
+    }
+
     val privacyAcknowledged: Flow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[KEY_PRIVACY_ACK] ?: false
     }
@@ -276,6 +293,7 @@ class PreferencesRepository(private val context: Context) {
         private val OVERLAY_TINT_STRENGTH_KEYS = OverlayTint.presetSlots.associateWith { preset ->
             intPreferencesKey("overlay_tint_strength_$preset")
         }
+        private val KEY_SYSTEM_BARS_NOTICE_HANDLED = booleanPreferencesKey("system_bars_notice_handled_v1")
         private val KEY_PRIVACY_ACK = booleanPreferencesKey("privacy_acknowledged")
     }
 }

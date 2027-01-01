@@ -29,8 +29,8 @@
     <string name="settings_behavior">Behavior</string>
     <string name="system_bars_title">Dim system bars too</string>
     <string name="system_bars_hint">Uses an optional accessibility service. Turning this off also disables the service.</string>
-    <string name="system_bars_permission">Accessibility for system bars</string>
-    <string name="system_bars_permission_hint">Optional, for covering the status and navigation bars. Also requires special accessibility access, enabled separately in system settings.</string>
+    <string name="system_bars_permission">Accessibility</string>
+    <string name="system_bars_permission_hint">• Optional setting for covering system elements, bars and buttons.\n• Also requires special access in Android settings.</string>
     <string name="system_bars_open">Open accessibility settings</string>
     <string name="system_bars_description">Extends the screen filter to the status and navigation bars. It does not read screen content, take screenshots or control other apps.</string>
     <string name="system_bars_disclosure">Android will ask you to grant broad accessibility access. Select %1$s and enable its service only if you want to dim the status and navigation bars.\n\nThe filter can also cover the keyboard, notifications and system dialogs. Coverage varies by device.\n\nThe service only draws the filter. It does not read screen content, record taps or control other apps. It stays enabled between dimming sessions until you turn this switch off.</string>
@@ -66,7 +66,7 @@
     <string name="language_czech">Čeština</string>
     <string name="language_english">English</string>
 
-    <string name="manage_permissions">Manage system permissions</string>
+    <string name="manage_permissions">Manage permissions</string>
     <string name="permissions_dialog_title">System permissions</string>
     <string name="permissions_dialog_hint">Tap an item to open settings. Status updates when you return to this screen.</string>
     <string name="permissions_dialog_close">Close</string>
@@ -81,9 +81,10 @@
     <string name="permission_overlay_button">Open overlay settings</string>
 
     <string name="permission_notification_title">Notifications</string>
+    <string name="permission_notification_hint">Only needed to show Darken notifications and their dimming controls. Dimming works without this permission.</string>
 
     <string name="permission_battery_title">Unrestricted battery</string>
-    <string name="permission_battery_body">Darken is not exempt from battery optimization. The system may therefore stop the app and turn off dimming. You can allow the exemption through “Manage system permissions”.</string>
+    <string name="permission_battery_body">Darken is not exempt from battery optimization. The system may therefore stop the app and turn off dimming. You can allow the exemption through “Manage permissions”.</string>
 
     <string name="notification_channel_minimal_name">Dimming service (minimal)</string>
     <string name="notification_channel_minimal_description">Least visible notification.</string>
@@ -174,4 +175,10 @@
     <string name="timer_expanded">Expanded</string>
     <string name="timer_collapsed">Collapsed</string>
     <string name="custom_color_choose_replace_slot">Choose the position to replace with this color.</string>
+    <string name="system_bars_update_title">New optional access</string>
+    <string name="system_bars_update_body">Darken can now also dim the status and navigation bars. This option requires an accessibility service, which you enable manually in Android settings.\n\nYou can keep using normal dimming without enabling it. The option is available in Settings under “Dim system bars too”.</string>
+    <string name="system_bars_update_review">Learn more</string>
+    <string name="accessibility_guide_button">How to allow special access?</string>
+    <string name="accessibility_guide_external">Opens the illustrated guide and video on GitHub in your browser. Internet required.</string>
+    <string name="accessibility_guide_unavailable">No app is available to open the online guide.</string>
 </resources>

@@ -38,6 +38,7 @@ import cz.darken.app.timer.OverlayTimerScheduler
 import cz.darken.app.timer.OverlayTimer
 import cz.darken.app.ui.TimerDialog
 import cz.darken.app.ui.SettingsDialog
+import cz.darken.app.ui.SystemBarsUpdateNotice
 import cz.darken.app.ui.SystemBarsDisclosure
 import cz.darken.app.ui.SystemPermissionsDialog
 import cz.darken.app.util.PermissionIntents
@@ -69,6 +70,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         preferences = PreferencesRepository(applicationContext)
+        lifecycleScope.launch { preferences.prepareSystemBarsNotice() }
         colorPreview = ColorPreviewOverlay(this)
         lifecycleScope.launch {
             SystemBarAccessibilityService.connection.collect { colorPreview.refreshHost() }
@@ -115,6 +117,14 @@ class MainActivity : AppCompatActivity() {
             val privacyAcknowledged by preferences.privacyAcknowledged.collectAsStateWithLifecycle(
                 initialValue = false,
             )
+            val systemBarsNoticePending by preferences.systemBarsNoticePending.collectAsStateWithLifecycle(
+                initialValue = false,
+            )
+            var systemBarsNoticeDismissed by rememberSaveable { mutableStateOf(false) }
+            val dismissSystemBarsNotice: () -> Unit = {
+                systemBarsNoticeDismissed = true
+                lifecycleScope.launch { preferences.acknowledgeSystemBarsNotice() }
+            }
             var dimLevel by dimLevelState
             var snackbarMessage by remember { mutableStateOf<String?>(null) }
             val overlayState by OverlayStateStore.state.collectAsStateWithLifecycle()
@@ -170,6 +180,7 @@ class MainActivity : AppCompatActivity() {
                 val triggerRefresh = refreshKey
                 SystemPermissionsDialog(
                     systemBarsEnabled = barService != null,
+                    onAccessibilityGuide = { openAccessibilityGuide() },
                     onAccessibilityClick = {
                         if (barService == null) showBarsDisclosure = true else openAccessibilitySettings()
                     },
@@ -313,9 +324,25 @@ class MainActivity : AppCompatActivity() {
                 )
             }
 
+            if (systemBarsNoticePending && !systemBarsNoticeDismissed && !showPrivacy &&
+                !permissionsOpen && !settingsOpen && !showTimerDialog.value &&
+                !showCustomColorDialog.value && !showQsTileAddedDialog.value && !showBarsDisclosure
+            ) {
+                DarkenTheme {
+                    SystemBarsUpdateNotice(
+                        onReview = {
+                            dismissSystemBarsNotice()
+                            showBarsDisclosure = true
+                        },
+                        onDismiss = dismissSystemBarsNotice,
+                    )
+                }
+            }
+
             if (showBarsDisclosure) {
                 DarkenTheme {
                     SystemBarsDisclosure(
+                        onGuide = { openAccessibilityGuide() },
                         onContinue = {
                             showBarsDisclosure = false
                             openAccessibilitySettings()
@@ -514,6 +541,12 @@ class MainActivity : AppCompatActivity() {
             "mailto:${getString(R.string.contact_email)}".toUri(),
         )
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    private fun openAccessibilityGuide() {
+        if (!PermissionIntents.openAccessibilityGuide(this)) {
+            Toast.makeText(this, R.string.accessibility_guide_unavailable, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun openAccessibilitySettings() {

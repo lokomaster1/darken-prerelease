@@ -10,6 +10,7 @@ import android.provider.Settings
 import androidx.core.net.toUri
 import androidx.core.content.getSystemService
 import androidx.core.app.NotificationManagerCompat
+import cz.darken.app.R
 import cz.darken.app.overlay.OverlayService
 
 object PermissionIntents {
@@ -76,6 +77,10 @@ object PermissionIntents {
         requestIgnoreBatteryOptimizations(context),
         Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
         appDetailsSettings(context),
+    )
+
+    fun openAccessibilityGuide(context: Context): Boolean = openFirstAvailable(
+        context, Intent(Intent.ACTION_VIEW, context.getString(R.string.accessibility_guide_url).toUri()),
     )
 
     fun openAccessibilitySettings(context: Context): Boolean = openFirstAvailable(

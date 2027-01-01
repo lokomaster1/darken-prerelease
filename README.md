@@ -37,6 +37,10 @@ SHA256: 19:7F:C8:BF:5A:D8:A8:E9:D0:76:CD:5B:DB:7C:9F:BA:98:32:42:01:BD:8A:5E:30:
 ## Add app directly to Obtanium
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lokomaster1/darken"><img src="screenshots/badge_obtainium.png" alt="Get it on Obtainium" width="323" height="125"></a>
 
+## Special access help
+
+See the [optional accessibility guide](docs/help/accessibility.md), including an Android 13 demonstration video.
+
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). The in-app privacy policy uses the same content (Settings → Privacy policy).

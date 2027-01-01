@@ -1,5 +1,6 @@
 package cz.darken.app.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -211,18 +212,23 @@ private fun BottomBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(R.string.manage_permissions),
-            style = MaterialTheme.typography.bodySmall,
-            color = DarkenPalette.TextMuted,
+        OutlinedButton(
+            onClick = onOpenPermissions,
             modifier = Modifier
-                .weight(1f)
-                .clickable(onClick = onOpenPermissions)
-                .padding(horizontal = 8.dp, vertical = 12.dp),
-        )
+                .weight(1f, fill = false)
+                .heightIn(min = 48.dp),
+            shape = RoundedCornerShape(12.dp),
+            border = BorderStroke(1.dp, DarkenPalette.Gold.copy(alpha = 0.65f)),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.manage_permissions),
+                style = MaterialTheme.typography.bodySmall,
+                color = DarkenPalette.Gold,
+            )
+        }
         Row(
-            modifier = Modifier
-                .offset(x = (-6).dp, y = (-6).dp),
+            modifier = Modifier.offset(x = (-6).dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onOpenTimer) {

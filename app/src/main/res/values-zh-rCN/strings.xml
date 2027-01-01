@@ -25,8 +25,8 @@
     <string name="settings_behavior">行为</string>
     <string name="system_bars_title">同时调暗系统栏</string>
     <string name="system_bars_hint">使用可选的无障碍服务。关闭此选项也会停用该服务。</string>
-    <string name="system_bars_permission">系统栏调暗无障碍服务</string>
-    <string name="system_bars_permission_hint">可选，用于覆盖状态栏和导航栏。还需要在系统设置中单独启用无障碍特殊访问权限。</string>
+    <string name="system_bars_permission">无障碍</string>
+    <string name="system_bars_permission_hint">• 可选设置，用于覆盖系统界面元素、栏和按钮。\n• 还需要在 Android 设置中授予特殊访问权限。</string>
     <string name="system_bars_open">打开无障碍设置</string>
     <string name="system_bars_description">将屏幕滤镜扩展到状态栏和导航栏。此服务不会读取屏幕内容、截屏或控制其他应用。</string>
     <string name="system_bars_disclosure">Android 会请求授予范围较广的无障碍权限。如需调暗状态栏和导航栏，请在无障碍设置中选择 %1$s 并开启服务。\n\n滤镜也可能覆盖键盘、通知和系统对话框。覆盖范围因设备而异。\n\n此服务仅用于绘制滤镜，不会读取屏幕内容、记录触摸操作或控制其他应用。即使停止调暗屏幕，服务仍会保持启用，直到您关闭此开关。</string>
@@ -61,7 +61,7 @@
     <string name="language_system">跟随系统</string>
     <string name="language_czech">Čeština</string>
     <string name="language_english">English</string>
-    <string name="manage_permissions">管理系统权限</string>
+    <string name="manage_permissions">管理权限</string>
     <string name="permissions_dialog_title">系统权限</string>
     <string name="permissions_dialog_hint">点击项目以打开设置。返回此页面后，状态会更新。</string>
     <string name="permissions_dialog_close">关闭</string>
@@ -74,8 +74,9 @@
     <string name="permission_overlay_missing">尚无法开启滤镜，请先允许“在其他应用上层显示”。</string>
     <string name="permission_overlay_button">打开悬浮窗设置</string>
     <string name="permission_notification_title">通知</string>
+    <string name="permission_notification_hint">仅用于显示 Darken 通知及其中的调暗控件。没有此权限也可正常调暗屏幕。</string>
     <string name="permission_battery_title">不受电池限制</string>
-    <string name="permission_battery_body">Darken 尚未获准免受电池优化限制。因此，系统可能会自行停止应用并关闭调暗。您可以通过“管理系统权限”允许此豁免。</string>
+    <string name="permission_battery_body">Darken 尚未获准免受电池优化限制。因此，系统可能会自行停止应用并关闭调暗。您可以通过“管理权限”允许此豁免。</string>
     <string name="notification_channel_minimal_name">屏幕滤镜服务（简洁）</string>
     <string name="notification_channel_minimal_description">尽量减少通知显示。</string>
     <string name="notification_channel_interactive_name">屏幕滤镜服务（交互）</string>
@@ -164,4 +165,10 @@
     <string name="timer_expanded">已展开</string>
     <string name="timer_collapsed">已收起</string>
     <string name="custom_color_choose_replace_slot">选择要用此颜色替换的位置。</string>
+    <string name="system_bars_update_title">新增可选访问权限</string>
+    <string name="system_bars_update_body">Darken 现在也可以调暗状态栏和导航栏。此选项需要您在 Android 设置中手动启用无障碍服务。\n\n即使不开启此服务，您仍可继续使用普通调暗功能。此选项位于设置中的“同时调暗系统栏”。</string>
+    <string name="system_bars_update_review">了解更多</string>
+    <string name="accessibility_guide_button">如何允许特殊访问权限？</string>
+    <string name="accessibility_guide_external">在浏览器中打开 GitHub 上的图文和视频指南。需要联网。</string>
+    <string name="accessibility_guide_unavailable">没有可用于打开在线指南的应用。</string>
 </resources>
