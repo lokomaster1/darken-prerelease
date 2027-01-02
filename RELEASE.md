@@ -4,7 +4,7 @@ Download signed APKs from [GitHub Releases](https://github.com/lokomaster1/darke
 
 ## Published APKs
 
-Version **1.3.6** is the current stable release. Version **1.3.8.2** is prepared for prerelease testing. Versions **1.3.5** and **1.3.5.1** were local/private checkpoints; their changes are included in **1.3.6**.
+Version **1.3.6** is the current stable release. Version **1.3.8.2** is available for prerelease testing. The prerelease source also includes follow-up fixes to widget previews and accessibility guidance that are pending a new APK. Versions **1.3.5** and **1.3.5.1** were local/private checkpoints; their changes are included in **1.3.6**.
 
 - [v1.3.8.2](https://github.com/lokomaster1/darken-prerelease/releases/tag/v1.3.8.2) — `darken-1.3.8.2.apk`, version code 26 — prerelease testing
 - [v1.3.8.1](https://github.com/lokomaster1/darken-prerelease/releases/tag/v1.3.8.1) — `darken-1.3.8.1.apk`, version code 25 — prerelease testing

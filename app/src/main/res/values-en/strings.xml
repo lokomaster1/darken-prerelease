@@ -30,7 +30,7 @@
     <string name="system_bars_title">Dim system bars too</string>
     <string name="system_bars_hint">Uses an optional accessibility service. Turning this off also disables the service.</string>
     <string name="system_bars_permission">Accessibility</string>
-    <string name="system_bars_permission_hint">- Optional setting for covering system elements, bars and buttons.\n- Also requires special access in Android settings.</string>
+    <string name="system_bars_permission_hint">- Optional setting for covering system elements, bars and buttons.\n- Requires enabling the accessibility service in Android settings.</string>
     <string name="system_bars_description">Extends the screen filter to the status and navigation bars. It does not read screen content, take screenshots or control other apps.</string>
     <string name="system_bars_fallback">System bars could not be covered. Using the standard filter.</string>
     <string name="settings_auto_start">Auto-enable when opening the app</string>

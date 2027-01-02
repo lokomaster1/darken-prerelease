@@ -26,7 +26,7 @@
     <string name="system_bars_title">同时调暗系统栏</string>
     <string name="system_bars_hint">使用可选的无障碍服务。关闭此选项也会停用该服务。</string>
     <string name="system_bars_permission">无障碍</string>
-    <string name="system_bars_permission_hint">- 可选设置，用于覆盖系统界面元素、栏和按钮。\n- 还需要在 Android 设置中授予特殊访问权限。</string>
+    <string name="system_bars_permission_hint">- 可选设置，用于覆盖系统界面元素、栏和按钮。\n- 需要在 Android 设置中启用无障碍服务。</string>
     <string name="system_bars_description">将屏幕滤镜扩展到状态栏和导航栏。此服务不会读取屏幕内容、截屏或控制其他应用。</string>
     <string name="system_bars_fallback">无法覆盖系统栏。已改用标准滤镜。</string>
     <string name="settings_auto_start">打开应用时自动开启</string>

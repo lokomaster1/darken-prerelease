@@ -85,7 +85,7 @@ fun SystemPermissionsDialog(
                     granted = null,
                     onClick = onAppDetailsClick,
                 )
-                if (!systemBarsEnabled) AccessibilityGuideLink(onClick = onAccessibilityGuide)
+                AccessibilityGuideLink(onClick = onAccessibilityGuide)
             }
         },
         confirmButton = {

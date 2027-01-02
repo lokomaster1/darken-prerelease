@@ -105,6 +105,7 @@
         <receiver
             android:name=".widget.DarkenPreset3WidgetProvider"
             android:exported="false"
+            android:icon="@drawable/ic_widget_moon_3"
             android:label="@string/widget_preset_3_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -118,6 +119,7 @@
         <receiver
             android:name=".widget.DarkenPreset2WidgetProvider"
             android:exported="false"
+            android:icon="@drawable/ic_widget_moon_2"
             android:label="@string/widget_preset_2_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

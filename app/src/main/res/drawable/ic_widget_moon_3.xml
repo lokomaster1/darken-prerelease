@@ -10,8 +10,16 @@
         <path
             android:fillColor="#FFE8B84A"
             android:pathData="M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.46,0 0.92,-0.04 1.36,-0.1c-1.37,-0.98 -2.26,-2.58 -2.26,-4.4c0,-2.98 2.42,-5.4 5.4,-5.4c1.81,0 3.42,0.89 4.4,2.26c0.06,-0.44 0.1,-0.9 0.1,-1.36c0,-4.97 -4.03,-9 -9,-9z" />
-        <path android:strokeColor="#FF000000" android:strokeWidth="1.25"
-            android:strokeLineCap="round" android:strokeLineJoin="round"
-            android:pathData="M8.2,8 Q9.2,7 10.4,7 Q12.4,7 12.4,8.7 Q12.4,10.2 10.3,10.3 Q12.5,10.3 12.5,12 Q12.5,13.6 10.4,13.6 Q9,13.6 8.1,12.7" />
+        <group
+            android:pivotX="10"
+            android:pivotY="10"
+            android:scaleX="0.88"
+            android:scaleY="0.88"
+            android:translateX="-0.9"
+            android:translateY="-0.8">
+            <path android:strokeColor="#FF000000" android:strokeWidth="1.25"
+                android:strokeLineCap="round" android:strokeLineJoin="round"
+                android:pathData="M8.2,8 Q9.2,7 10.4,7 Q12.4,7 12.4,8.7 Q12.4,10.2 10.3,10.3 Q12.5,10.3 12.5,12 Q12.5,13.6 10.4,13.6 Q9,13.6 8.1,12.7" />
+        </group>
     </group>
 </vector>
