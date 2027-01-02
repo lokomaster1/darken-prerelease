@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.8.3
+
+- Move and slightly shrink the numbers on the Darken 2 and Darken 3 widgets.
+- Add a numbered fallback image for each preset widget in the widget picker.
+- Keep one special access guide link visible below App info and clarify that system-bar dimming requires enabling the accessibility service.
+
 ## 1.3.8.2
 
 - Compact the system permissions dialog and make each permission section tappable, including its description.
