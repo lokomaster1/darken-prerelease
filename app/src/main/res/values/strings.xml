@@ -186,10 +186,10 @@
     <string name="accessibility_guide_button">How to allow special access?</string>
     <string name="accessibility_guide_unavailable">No app is available to open the online guide.</string>
     <string name="accessibility_guide_url" translatable="false">https://github.com/lokomaster1/darken-prerelease/blob/main/docs/help/accessibility.md</string>
-    <string name="widget_preset_1_label">Darken 1</string>
+    <string name="widget_preset_1_label">Darken preset 1</string>
     <string name="widget_preset_1_description">Dim with the color from preset 1</string>
-    <string name="widget_preset_2_label">Darken 2</string>
+    <string name="widget_preset_2_label">Darken preset 2</string>
     <string name="widget_preset_2_description">Dim with the color from preset 2</string>
-    <string name="widget_preset_3_label">Darken 3</string>
+    <string name="widget_preset_3_label">Darken preset 3</string>
     <string name="widget_preset_3_description">Dim with the color from preset 3</string>
 </resources>

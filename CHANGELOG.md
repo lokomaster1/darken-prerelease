@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.9
+
+Changes since stable 1.3.6:
+
+- **Optional system-bar dimming:** extend the filter over the status and navigation bars using manually enabled accessibility access.
+- **Three preset widgets:** switch directly to saved color presets, with synchronized highlights and matching numbered previews.
+- Clearer permission controls and an illustrated special-access guide.
+- Small interface and preset-switching improvements.
+
 ## 1.3.8.3
 
 - Add Darken 1 alongside the default widget and the existing Darken 2 and Darken 3 preset widgets.

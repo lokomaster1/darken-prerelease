@@ -8,4 +8,5 @@
     <dimen name="widget_inner_padding">1dp</dimen>
     <dimen name="widget_icon_size">24dp</dimen>
     <dimen name="widget_corner_radius">12dp</dimen>
+    <dimen name="widget_picker_preview_size">36dp</dimen>
 </resources>

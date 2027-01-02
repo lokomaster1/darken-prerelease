@@ -12,7 +12,7 @@ object WidgetProviderRefresh {
      * launchers keep a stale widget list until reinstall.
      *
      * Safe when no widgets are on the home screen (toggle trick). When widgets exist, only
-     * refreshes their views — does not remove them.
+     * refreshes their metadata and views — does not remove them.
      */
     fun afterAppUpdate(context: Context) {
         val appContext = context.applicationContext
@@ -20,6 +20,8 @@ object WidgetProviderRefresh {
         val packageManager = appContext.packageManager
         for (provider in DarkenAppWidgetProvider.providers.keys) {
             val component = ComponentName(appContext, provider)
+            // Reload picker metadata even when an existing widget prevents component toggling.
+            manager.updateAppWidgetProviderInfo(component, AppWidgetManager.META_DATA_APPWIDGET_PROVIDER)
             if (manager.getAppWidgetIds(component).isNotEmpty()) continue
 
             packageManager.setComponentEnabledSetting(

@@ -1,0 +1,3 @@
+- Optional status and navigation bar dimming through manually enabled accessibility access.
+- Three preset widgets with synchronized highlights and matching numbered previews.
+- Clearer permission controls, an illustrated guide, and small interface improvements.
