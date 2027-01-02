@@ -1,3 +1,5 @@
-- Move and slightly shrink the numbers on the Darken 2 and Darken 3 widgets.
-- Add a numbered fallback image for each preset widget in the widget picker.
+- Add Darken 1 alongside the default widget and the existing Darken 2 and Darken 3 preset widgets.
+- Synchronize widget highlights with the active color preset across the app, Quick Settings tile, and widgets.
+- Make preset switching preserve the current dimming level and handle rapid start/stop requests reliably.
+- Shrink the widget numbers and provide individual labeled previews, including fallback images.
 - Keep one special access guide link visible below App info and clarify that system-bar dimming requires enabling the accessibility service.

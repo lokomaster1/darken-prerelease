@@ -105,18 +105,19 @@ class PreferencesRepository(private val context: Context) {
 
     data class OverlaySettings(
         val defaultDimLevel: Int = FALLBACK_DEFAULT,
-        val tintArgb: Int = OverlayTint.GrayArgb,
+        val selectedTintSlot: String = OverlayTint.PRESET_GRAY,
         val notificationMode: String = NOTIF_MINIMAL,
-        val widgetTintBySlot: Map<String, Int> = emptyMap(),
+        val tintBySlot: Map<String, Int> = emptyMap(),
     )
 
     /** One consistent snapshot for the service, emitted only when relevant settings change. */
     val overlaySettings: Flow<OverlaySettings> = context.dataStore.data.map { prefs ->
         OverlaySettings(
             defaultDimLevel = prefs[KEY_DEFAULT_DIM]?.coerceIn(MIN_DIM, MAX_DIM) ?: FALLBACK_DEFAULT,
-            tintArgb = resolveOverlayTint(prefs).effectiveArgb,
+            selectedTintSlot = prefs[KEY_OVERLAY_TINT_PRESET].takeIf { it in OverlayTint.presetSlots }
+                ?: OverlayTint.PRESET_GRAY,
             notificationMode = prefs[KEY_NOTIFICATION_MODE] ?: NOTIF_MINIMAL,
-            widgetTintBySlot = OverlayTint.presetSlots.drop(1).associateWith { slot ->
+            tintBySlot = OverlayTint.presetSlots.associateWith { slot ->
                 resolveTintSlot(prefs, slot).effectiveArgb
             },
         )

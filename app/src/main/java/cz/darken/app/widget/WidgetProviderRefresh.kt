@@ -16,25 +16,23 @@ object WidgetProviderRefresh {
      */
     fun afterAppUpdate(context: Context) {
         val appContext = context.applicationContext
-        val component = ComponentName(appContext, DarkenAppWidgetProvider::class.java)
         val manager = AppWidgetManager.getInstance(appContext)
-        val widgetIds = manager.getAppWidgetIds(component)
-
-        if (widgetIds.isNotEmpty()) {
-            DarkenAppWidgetProvider.refreshAll(appContext)
-            return
-        }
-
         val packageManager = appContext.packageManager
-        packageManager.setComponentEnabledSetting(
-            component,
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-            PackageManager.DONT_KILL_APP,
-        )
-        packageManager.setComponentEnabledSetting(
-            component,
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-            PackageManager.DONT_KILL_APP,
-        )
+        for (provider in DarkenAppWidgetProvider.providers.keys) {
+            val component = ComponentName(appContext, provider)
+            if (manager.getAppWidgetIds(component).isNotEmpty()) continue
+
+            packageManager.setComponentEnabledSetting(
+                component,
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+            packageManager.setComponentEnabledSetting(
+                component,
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+        }
+        DarkenAppWidgetProvider.refreshAll(appContext)
     }
 }

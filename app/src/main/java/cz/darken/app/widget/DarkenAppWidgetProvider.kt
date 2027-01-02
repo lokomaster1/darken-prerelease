@@ -43,7 +43,7 @@ open class DarkenAppWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == ACTION_TOGGLE) {
             val appContext = context.applicationContext
-            when (OverlayLauncher.toggle(appContext, presetSlot)) {
+            when (OverlayLauncher.toggleWidget(appContext, presetSlot)) {
                 OverlayLauncher.ToggleResult.NeedPermissions -> refreshAll(appContext)
                 OverlayLauncher.ToggleResult.Started,
                 OverlayLauncher.ToggleResult.Stopped,
@@ -65,14 +65,16 @@ open class DarkenAppWidgetProvider : AppWidgetProvider() {
         /** Icon size as a fraction of the inner widget frame (scales when resized). */
         private const val ICON_CELL_RATIO = 0.96f
 
+        internal val providers = mapOf(
+            DarkenAppWidgetProvider::class.java to null,
+            DarkenPreset1WidgetProvider::class.java to OverlayTint.PRESET_GRAY,
+            DarkenPreset2WidgetProvider::class.java to OverlayTint.PRESET_GRAPHITE,
+            DarkenPreset3WidgetProvider::class.java to OverlayTint.PRESET_BURGUNDY,
+        )
+
         fun refreshAll(context: Context) {
             val appContext = context.applicationContext
             val manager = AppWidgetManager.getInstance(appContext)
-            val providers = mapOf(
-                DarkenAppWidgetProvider::class.java to null,
-                DarkenPreset2WidgetProvider::class.java to OverlayTint.PRESET_GRAPHITE,
-                DarkenPreset3WidgetProvider::class.java to OverlayTint.PRESET_BURGUNDY,
-            )
             for ((provider, slot) in providers) {
                 val component = ComponentName(appContext, provider)
                 for (id in manager.getAppWidgetIds(component)) {
@@ -96,7 +98,7 @@ open class DarkenAppWidgetProvider : AppWidgetProvider() {
                 SizeF::class.java,
             ).orEmpty().filter { it.width > 0f && it.height > 0f }.distinct()
             val state = OverlayStateStore.state.value
-            val active = state.dimLevel != null && (slot == null || state.widgetTintSlot == slot)
+            val active = state.isWidgetActive(slot)
             val toggle = togglePendingIntent(context, appWidgetId, provider)
             val views = if (sizes.size in 1..MAX_REMOTE_VIEWS_SIZES) {
                 RemoteViews(sizes.associateWith { buildRemoteViews(context, it, active, toggle, slot) })
@@ -139,10 +141,14 @@ open class DarkenAppWidgetProvider : AppWidgetProvider() {
                 iconSizeDp,
                 TypedValue.COMPLEX_UNIT_DIP,
             )
-            when (slot) {
-                OverlayTint.PRESET_GRAPHITE -> views.setImageViewResource(R.id.widget_icon, R.drawable.ic_widget_moon_2)
-                OverlayTint.PRESET_BURGUNDY -> views.setImageViewResource(R.id.widget_icon, R.drawable.ic_widget_moon_3)
+            val (icon, label) = when (slot) {
+                OverlayTint.PRESET_GRAY -> R.drawable.ic_widget_moon_1 to R.string.widget_preset_1_label
+                OverlayTint.PRESET_GRAPHITE -> R.drawable.ic_widget_moon_2 to R.string.widget_preset_2_label
+                OverlayTint.PRESET_BURGUNDY -> R.drawable.ic_widget_moon_3 to R.string.widget_preset_3_label
+                else -> R.drawable.ic_widget_moon to R.string.widget_label
             }
+            views.setImageViewResource(R.id.widget_icon, icon)
+            views.setContentDescription(R.id.widget_icon, context.getString(label))
             views.setOnClickPendingIntent(R.id.widget_host, toggle)
             return views
         }
@@ -176,6 +182,10 @@ open class DarkenAppWidgetProvider : AppWidgetProvider() {
     }
 }
 
+
+class DarkenPreset1WidgetProvider : DarkenAppWidgetProvider() {
+    override val presetSlot = OverlayTint.PRESET_GRAY
+}
 
 class DarkenPreset2WidgetProvider : DarkenAppWidgetProvider() {
     override val presetSlot = OverlayTint.PRESET_GRAPHITE

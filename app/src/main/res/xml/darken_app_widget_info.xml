@@ -8,6 +8,7 @@
     android:minResizeHeight="@dimen/widget_min_cell"
     android:minResizeWidth="@dimen/widget_min_cell"
     android:minWidth="@dimen/widget_min_cell"
+    android:previewImage="@drawable/widget_preview"
     android:previewLayout="@layout/widget_darken_preview"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="1"

@@ -128,6 +128,11 @@ class MainActivity : AppCompatActivity() {
             var snackbarMessage by remember { mutableStateOf<String?>(null) }
             val overlayState by OverlayStateStore.state.collectAsStateWithLifecycle()
             val overlayOn = overlayState.isRunning
+            val displayedTintSlot = overlayState.activeTintSlot ?: tintPreset
+            val displayedTint = if (displayedTintSlot == tintPreset) resolvedTint else
+                savedTintPresets[displayedTintSlot] ?: TintPreset(
+                    OverlayTint.resolveArgb(displayedTintSlot, OverlayTint.AmberArgb),
+                )
             val barService by SystemBarAccessibilityService.connection.collectAsStateWithLifecycle()
             val permissionsOpen by showPermissionsDialog
             val settingsOpen by showSettingsDialog
@@ -222,6 +227,7 @@ class MainActivity : AppCompatActivity() {
                     onResetPresets = {
                         lifecycleScope.launch {
                             preferences.resetOverlayTintPresets()
+                            OverlayService.useSelectedPreset(this@MainActivity, OverlayTint.PRESET_GRAY)
                             Toast.makeText(
                                 this@MainActivity,
                                 R.string.custom_color_slots_reset,
@@ -369,12 +375,13 @@ class MainActivity : AppCompatActivity() {
                     onColorFilterExpandedChange = { expanded ->
                         lifecycleScope.launch { preferences.setColorFilterExpanded(expanded) }
                     },
-                    tintPreset = tintPreset,
-                    resolvedTintArgb = resolvedTint.effectiveArgb,
+                    tintPreset = displayedTintSlot,
+                    resolvedTintArgb = displayedTint.effectiveArgb,
                     savedTintPresets = savedTintPresets,
                     onTintPresetSelected = { preset ->
                         lifecycleScope.launch {
                             preferences.setOverlayTintPreset(preset)
+                            OverlayService.useSelectedPreset(this@MainActivity, preset)
                         }
                     },
                     onCustomTintClick = {
@@ -384,9 +391,9 @@ class MainActivity : AppCompatActivity() {
                             lifecycleScope.launch {
                                 val intensity = preferences.colorPreviewIntensity.first()
                                 if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                                    previewInitialTint = resolvedTint
+                                    previewInitialTint = displayedTint
                                     previewInitialIntensity = intensity
-                                    if (colorPreview.show(resolvedTint.effectiveArgb, 0)) {
+                                    if (colorPreview.show(displayedTint.effectiveArgb, 0)) {
                                         showCustomColorDialog.value = true
                                     }
                                 }

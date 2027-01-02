@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingMode="stack">
+    <item
+        android:width="@dimen/widget_min_cell"
+        android:height="@dimen/widget_min_cell"
+        android:drawable="@drawable/widget_background_inactive"
+        android:gravity="center" />
+    <item
+        android:width="@dimen/widget_icon_size"
+        android:height="@dimen/widget_icon_size"
+        android:drawable="@drawable/ic_widget_moon_1"
+        android:gravity="center" />
+</layer-list>

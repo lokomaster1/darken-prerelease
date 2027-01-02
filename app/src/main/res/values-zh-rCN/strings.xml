@@ -45,7 +45,7 @@
     <string name="settings_qs_tile_added_title">磁贴已添加</string>
     <string name="settings_qs_tile_added_message">Darken 磁贴已添加到快捷设置。下拉通知栏并点击磁贴，即可开启或关闭滤镜。</string>
     <string name="widget_label">Darken</string>
-    <string name="widget_description">开启或关闭屏幕滤镜。</string>
+    <string name="widget_description">使用所选预设开启或关闭屏幕滤镜。</string>
     <string name="settings_about">关于</string>
     <string name="settings_privacy">隐私政策</string>
     <string name="settings_privacy_subtitle">了解 Darken 如何处理您的数据</string>
@@ -166,6 +166,8 @@
     <string name="system_bars_update_body">Darken 现在也能调暗系统栏。您可以在“管理权限”中启用可选的无障碍服务。</string>
     <string name="accessibility_guide_button">如何允许特殊访问权限？</string>
     <string name="accessibility_guide_unavailable">没有可用于打开在线指南的应用。</string>
+    <string name="widget_preset_1_label">Darken 1</string>
+    <string name="widget_preset_1_description">使用预设 1 的颜色调暗</string>
     <string name="widget_preset_2_label">Darken 2</string>
     <string name="widget_preset_2_description">使用预设 2 的颜色调暗</string>
     <string name="widget_preset_3_label">Darken 3</string>

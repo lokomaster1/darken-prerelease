@@ -49,7 +49,7 @@
     <string name="settings_qs_tile_added_title">Dlaždice přidána</string>
     <string name="settings_qs_tile_added_message">Dlaždice Darken je v rychlém nastavení. Rozbalte lištu a klepněte na ni pro zapnutí nebo vypnutí stmavení.</string>
     <string name="widget_label">Darken</string>
-    <string name="widget_description">Zapne nebo vypne stmavení displeje.</string>
+    <string name="widget_description">Zapne nebo vypne stmavení s vybranou předvolbou.</string>
     <string name="settings_about">O aplikaci</string>
     <string name="settings_privacy">Zásady ochrany soukromí</string>
     <string name="settings_privacy_subtitle">Co Darken dělá a nedělá s vašimi daty</string>
@@ -176,6 +176,8 @@
     <string name="system_bars_update_body">Darken nyní umí ztmavit i systémové lišty. Volitelné zpřístupnění najdete ve Spravovat oprávnění.</string>
     <string name="accessibility_guide_button">Jak povolit speciální přístup?</string>
     <string name="accessibility_guide_unavailable">Není k dispozici aplikace pro otevření online návodu.</string>
+    <string name="widget_preset_1_label">Darken 1</string>
+    <string name="widget_preset_1_description">Ztmavení s barvou z předvolby 1</string>
     <string name="widget_preset_2_label">Darken 2</string>
     <string name="widget_preset_2_description">Ztmavení s barvou z předvolby 2</string>
     <string name="widget_preset_3_label">Darken 3</string>

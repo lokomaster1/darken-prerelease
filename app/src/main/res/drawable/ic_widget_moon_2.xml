@@ -13,8 +13,8 @@
         <group
             android:pivotX="10"
             android:pivotY="10"
-            android:scaleX="0.88"
-            android:scaleY="0.88"
+            android:scaleX="0.65"
+            android:scaleY="0.65"
             android:translateX="-0.9"
             android:translateY="-0.8">
             <path android:strokeColor="#FF000000" android:strokeWidth="1.25"

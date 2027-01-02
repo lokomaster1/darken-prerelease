@@ -49,7 +49,7 @@
     <string name="settings_qs_tile_added_title">Tile added</string>
     <string name="settings_qs_tile_added_message">The Darken tile is in Quick Settings. Pull down the shade and tap it to turn dimming on or off.</string>
     <string name="widget_label">Darken</string>
-    <string name="widget_description">Toggle screen dimming on or off.</string>
+    <string name="widget_description">Toggle screen dimming using the selected preset.</string>
     <string name="settings_about">About</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_privacy_subtitle">What Darken does and does not do with your data</string>
@@ -176,6 +176,8 @@
     <string name="system_bars_update_body">Darken can now dim system bars too. Optional accessibility access is available under Manage permissions.</string>
     <string name="accessibility_guide_button">How to allow special access?</string>
     <string name="accessibility_guide_unavailable">No app is available to open the online guide.</string>
+    <string name="widget_preset_1_label">Darken 1</string>
+    <string name="widget_preset_1_description">Dim with the color from preset 1</string>
     <string name="widget_preset_2_label">Darken 2</string>
     <string name="widget_preset_2_description">Dim with the color from preset 2</string>
     <string name="widget_preset_3_label">Darken 3</string>

@@ -21,26 +21,42 @@ object OverlayLauncher {
         PermissionIntents.canDrawOverlays(context)
 
     fun start(context: Context, dimLevel: Int? = null, widgetTintSlot: String? = null) {
-        OverlayStateStore.starting(widgetTintSlot)
+        val requestId = OverlayStateStore.starting(widgetTintSlot)
         try {
-            OverlayService.start(context, dimLevel, widgetTintSlot)
+            OverlayService.start(context, dimLevel, widgetTintSlot, requestId)
         } catch (error: RuntimeException) {
-            OverlayStateStore.stopped()
+            OverlayStateStore.cancelStart(requestId)
             throw error
         }
     }
 
     fun stop(context: Context) {
-        OverlayService.stop(context)
+        val previous = OverlayStateStore.state.value
+        val requestId = OverlayStateStore.requestStop()
+        try {
+            OverlayService.stop(context, requestId)
+        } catch (error: RuntimeException) {
+            OverlayStateStore.cancelStop(requestId, previous)
+            throw error
+        }
     }
 
     fun stopForScheduledShutdown(context: Context) {
         OverlayService.stopForScheduledShutdown(context)
     }
 
-    fun toggle(context: Context, widgetTintSlot: String? = null): ToggleResult {
-        val state = OverlayStateStore.state.value
-        if (state.isRunning && (widgetTintSlot == null || state.widgetTintSlot == widgetTintSlot)) {
+    /** The Quick Settings tile is a global on/off control. */
+    fun toggle(context: Context): ToggleResult = toggle(
+        context, widgetTintSlot = null, shouldStop = OverlayStateStore.state.value.wantsOverlayRunning,
+    )
+
+    /** Each widget toggles its own mode; selecting an inactive mode switches the filter. */
+    fun toggleWidget(context: Context, presetSlot: String?): ToggleResult = toggle(
+        context, presetSlot, OverlayStateStore.state.value.shouldToggleWidgetOff(presetSlot),
+    )
+
+    private fun toggle(context: Context, widgetTintSlot: String?, shouldStop: Boolean): ToggleResult {
+        if (shouldStop) {
             stop(context)
             return ToggleResult.Stopped
         }
