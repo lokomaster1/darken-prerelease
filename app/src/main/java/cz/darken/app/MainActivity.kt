@@ -39,7 +39,6 @@ import cz.darken.app.timer.OverlayTimer
 import cz.darken.app.ui.TimerDialog
 import cz.darken.app.ui.SettingsDialog
 import cz.darken.app.ui.SystemBarsUpdateNotice
-import cz.darken.app.ui.SystemBarsDisclosure
 import cz.darken.app.ui.SystemPermissionsDialog
 import cz.darken.app.util.PermissionIntents
 import cz.darken.app.widget.WidgetPlacement
@@ -130,7 +129,6 @@ class MainActivity : AppCompatActivity() {
             val overlayState by OverlayStateStore.state.collectAsStateWithLifecycle()
             val overlayOn = overlayState.isRunning
             val barService by SystemBarAccessibilityService.connection.collectAsStateWithLifecycle()
-            var showBarsDisclosure by rememberSaveable { mutableStateOf(false) }
             val permissionsOpen by showPermissionsDialog
             val settingsOpen by showSettingsDialog
             val refreshKey by permissionRefreshKey
@@ -179,11 +177,11 @@ class MainActivity : AppCompatActivity() {
                 @Suppress("UNUSED_VARIABLE")
                 val triggerRefresh = refreshKey
                 SystemPermissionsDialog(
-                    systemBarsEnabled = barService != null,
-                    onAccessibilityGuide = { openAccessibilityGuide() },
-                    onAccessibilityClick = {
-                        if (barService == null) showBarsDisclosure = true else openAccessibilitySettings()
+                    systemBarsEnabled = remember(refreshKey, barService) {
+                        barService != null || PermissionIntents.isSystemBarsAccessibilityEnabled(this)
                     },
+                    onAccessibilityGuide = { openAccessibilityGuide() },
+                    onAccessibilityClick = { openAccessibilitySettings() },
                     overlayGranted = canDrawOverlays(),
                     notificationsEnabled = NotificationManagerCompat.from(this).areNotificationsEnabled(),
                     batteryUnrestricted = batteryUnrestricted(),
@@ -272,7 +270,7 @@ class MainActivity : AppCompatActivity() {
                     autoStartOnLaunch = autoStartOnLaunch,
                     systemBarsEnabled = barService != null,
                     onSystemBarsChange = { enable ->
-                        if (enable) showBarsDisclosure = true else barService?.disableSelf()
+                        if (enable) openAccessibilitySettings() else barService?.disableSelf()
                     },
                     notificationMode = notificationMode,
                     showNotificationWarning = !interactiveNotificationsEnabled && !notificationWarningHidden,
@@ -326,28 +324,11 @@ class MainActivity : AppCompatActivity() {
 
             if (systemBarsNoticePending && !systemBarsNoticeDismissed && !showPrivacy &&
                 !permissionsOpen && !settingsOpen && !showTimerDialog.value &&
-                !showCustomColorDialog.value && !showQsTileAddedDialog.value && !showBarsDisclosure
+                !showCustomColorDialog.value && !showQsTileAddedDialog.value
             ) {
                 DarkenTheme {
                     SystemBarsUpdateNotice(
-                        onReview = {
-                            dismissSystemBarsNotice()
-                            showBarsDisclosure = true
-                        },
                         onDismiss = dismissSystemBarsNotice,
-                    )
-                }
-            }
-
-            if (showBarsDisclosure) {
-                DarkenTheme {
-                    SystemBarsDisclosure(
-                        onGuide = { openAccessibilityGuide() },
-                        onContinue = {
-                            showBarsDisclosure = false
-                            openAccessibilitySettings()
-                        },
-                        onDismiss = { showBarsDisclosure = false },
                     )
                 }
             }

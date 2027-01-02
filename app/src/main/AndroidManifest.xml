@@ -103,6 +103,32 @@
         </receiver>
 
         <receiver
+            android:name=".widget.DarkenPreset3WidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_preset_3_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_ENABLE_AND_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/darken_app_widget_info_3" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DarkenPreset2WidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_preset_2_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_ENABLE_AND_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/darken_app_widget_info_2" />
+        </receiver>
+
+        <receiver
             android:name=".widget.WidgetProviderRefreshReceiver"
             android:exported="false">
             <intent-filter>

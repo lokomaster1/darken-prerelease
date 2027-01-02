@@ -107,6 +107,7 @@ class PreferencesRepository(private val context: Context) {
         val defaultDimLevel: Int = FALLBACK_DEFAULT,
         val tintArgb: Int = OverlayTint.GrayArgb,
         val notificationMode: String = NOTIF_MINIMAL,
+        val widgetTintBySlot: Map<String, Int> = emptyMap(),
     )
 
     /** One consistent snapshot for the service, emitted only when relevant settings change. */
@@ -115,15 +116,21 @@ class PreferencesRepository(private val context: Context) {
             defaultDimLevel = prefs[KEY_DEFAULT_DIM]?.coerceIn(MIN_DIM, MAX_DIM) ?: FALLBACK_DEFAULT,
             tintArgb = resolveOverlayTint(prefs).effectiveArgb,
             notificationMode = prefs[KEY_NOTIFICATION_MODE] ?: NOTIF_MINIMAL,
+            widgetTintBySlot = OverlayTint.presetSlots.drop(1).associateWith { slot ->
+                resolveTintSlot(prefs, slot).effectiveArgb
+            },
         )
     }.distinctUntilChanged()
 
     private fun resolveOverlayTint(prefs: Preferences): TintPreset {
         val preset = prefs[KEY_OVERLAY_TINT_PRESET].takeIf { it in OverlayTint.presetSlots } ?: OverlayTint.PRESET_GRAY
-        return readTintPreset(prefs, preset) ?: TintPreset(
+        return resolveTintSlot(prefs, preset)
+    }
+
+    private fun resolveTintSlot(prefs: Preferences, preset: String): TintPreset =
+        readTintPreset(prefs, preset) ?: TintPreset(
             OverlayTint.resolveArgb(preset, prefs[KEY_CUSTOM_OVERLAY_TINT] ?: OverlayTint.AmberArgb),
         )
-    }
 
     private fun readTintPreset(prefs: Preferences, slot: String): TintPreset? {
         val argb = prefs[OVERLAY_TINT_SLOT_KEYS.getValue(slot)] ?: return null

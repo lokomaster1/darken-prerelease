@@ -39,7 +39,7 @@ SHA256: 19:7F:C8:BF:5A:D8:A8:E9:D0:76:CD:5B:DB:7C:9F:BA:98:32:42:01:BD:8A:5E:30:
 
 ## Special access help
 
-See the [optional accessibility guide](docs/help/accessibility.md), including an Android 13 demonstration video.
+See the [optional accessibility guide](docs/help/accessibility.md), including a short illustrated Android 13 demonstration.
 
 ## Privacy
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,6 +63,7 @@ fun SystemPermissionsDialog(
                     color = DarkenPalette.TextMuted,
                     modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
                 )
+                PermissionDivider()
                 PermissionRow(
                     label = stringResource(R.string.system_bars_permission),
                     granted = systemBarsEnabled,
@@ -74,7 +76,8 @@ fun SystemPermissionsDialog(
                     color = DarkenPalette.TextMuted,
                     modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
                 )
-                AccessibilityGuideLink(onClick = onAccessibilityGuide)
+                if (!systemBarsEnabled) AccessibilityGuideLink(onClick = onAccessibilityGuide)
+                PermissionDivider()
                 PermissionRow(
                     label = stringResource(R.string.permission_notification_title),
                     granted = notificationsEnabled,
@@ -89,16 +92,19 @@ fun SystemPermissionsDialog(
                         modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
                     )
                 }
+                PermissionDivider()
                 PermissionRow(
                     label = stringResource(R.string.permission_battery_title),
                     granted = batteryUnrestricted,
                     onClick = onBatteryClick,
                 )
+                PermissionDivider()
                 PermissionRow(
                     label = stringResource(R.string.permission_app_details),
                     granted = null,
                     onClick = onAppDetailsClick,
                 )
+                if (!systemBarsEnabled) AccessibilityGuideLink(onClick = onAccessibilityGuide)
             }
         },
         confirmButton = {
@@ -145,38 +151,7 @@ private fun PermissionRow(
 }
 
 @Composable
-fun SystemBarsDisclosure(
-    onContinue: () -> Unit,
-    onGuide: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkenPalette.NavyCard,
-        titleContentColor = DarkenPalette.TextPrimary,
-        textContentColor = DarkenPalette.TextMuted,
-        title = { Text(stringResource(R.string.system_bars_title)) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.system_bars_disclosure, stringResource(R.string.app_name)))
-                AccessibilityGuideLink(onClick = onGuide)
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onContinue) {
-                Text(stringResource(R.string.system_bars_open), color = DarkenPalette.Gold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.settings_cancel), color = DarkenPalette.TextMuted)
-            }
-        },
-    )
-}
-
-@Composable
-fun SystemBarsUpdateNotice(onReview: () -> Unit, onDismiss: () -> Unit) {
+fun SystemBarsUpdateNotice(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkenPalette.NavyCard,
@@ -190,13 +165,8 @@ fun SystemBarsUpdateNotice(onReview: () -> Unit, onDismiss: () -> Unit) {
             )
         },
         confirmButton = {
-            TextButton(onClick = onReview) {
-                Text(stringResource(R.string.system_bars_update_review), color = DarkenPalette.Gold)
-            }
-        },
-        dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.permissions_dialog_close), color = DarkenPalette.TextMuted)
+                Text(stringResource(R.string.privacy_accept), color = DarkenPalette.Gold)
             }
         },
     )
@@ -207,10 +177,13 @@ private fun AccessibilityGuideLink(onClick: () -> Unit) {
     TextButton(onClick = onClick) {
         Text(stringResource(R.string.accessibility_guide_button), color = DarkenPalette.Gold)
     }
-    Text(
-        text = stringResource(R.string.accessibility_guide_external),
-        style = MaterialTheme.typography.bodySmall,
-        color = DarkenPalette.TextMuted,
-        modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+}
+
+@Composable
+private fun PermissionDivider() {
+    HorizontalDivider(
+        color = DarkenPalette.TextMuted.copy(alpha = 0.18f),
+        thickness = 1.dp,
+        modifier = Modifier.padding(vertical = 8.dp),
     )
 }

@@ -1,0 +1,4 @@
+- Added Darken 2 and Darken 3 home screen widgets for their respective color presets.
+- Replaced the long accessibility video guide with an 11-step illustrated walkthrough.
+- Simplified permission navigation, optional help links and section separators.
+- Shortened the one-time update notice and removed intermediate accessibility prompts.

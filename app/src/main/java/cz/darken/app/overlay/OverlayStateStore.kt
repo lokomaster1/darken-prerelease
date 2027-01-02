@@ -10,6 +10,7 @@ internal object OverlayStateStore {
         val starting: Boolean = false,
         val dimLevel: Int? = null,
         val stopGeneration: Long = 0,
+        val widgetTintSlot: String? = null,
     ) {
         val isRunning: Boolean get() = starting || dimLevel != null
     }
@@ -18,12 +19,14 @@ internal object OverlayStateStore {
     val state = mutableState.asStateFlow()
 
     // All transitions are performed on the main thread by the launcher or service.
-    fun starting() {
-        mutableState.value = mutableState.value.copy(starting = true)
+    fun starting(widgetTintSlot: String? = null) {
+        mutableState.value = mutableState.value.copy(starting = true, widgetTintSlot = widgetTintSlot)
     }
 
-    fun active(level: Int) {
-        mutableState.value = mutableState.value.copy(starting = false, dimLevel = DimLevel.clamp(level))
+    fun active(level: Int, widgetTintSlot: String? = null) {
+        mutableState.value = mutableState.value.copy(
+            starting = false, dimLevel = DimLevel.clamp(level), widgetTintSlot = widgetTintSlot,
+        )
     }
 
     fun stopped() {

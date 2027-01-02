@@ -3,6 +3,7 @@ package cz.darken.app.util
 import android.app.Activity
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
@@ -11,6 +12,7 @@ import androidx.core.net.toUri
 import androidx.core.content.getSystemService
 import androidx.core.app.NotificationManagerCompat
 import cz.darken.app.R
+import cz.darken.app.overlay.SystemBarAccessibilityService
 import cz.darken.app.overlay.OverlayService
 
 object PermissionIntents {
@@ -78,6 +80,14 @@ object PermissionIntents {
         Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
         appDetailsSettings(context),
     )
+
+    fun isSystemBarsAccessibilityEnabled(context: Context): Boolean {
+        val component = ComponentName(context, SystemBarAccessibilityService::class.java)
+        val enabled = Settings.Secure.getString(
+            context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+        ) ?: return false
+        return enabled.split(':').any { ComponentName.unflattenFromString(it) == component }
+    }
 
     fun openAccessibilityGuide(context: Context): Boolean = openFirstAvailable(
         context, Intent(Intent.ACTION_VIEW, context.getString(R.string.accessibility_guide_url).toUri()),

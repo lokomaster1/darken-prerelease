@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.8.1
+
+- Added Darken 2 and Darken 3 home screen widgets for their respective color presets.
+- Replaced the long accessibility video guide with an 11-step illustrated walkthrough.
+- Simplified permission navigation, optional help links and section separators.
+- Shortened the one-time update notice and removed intermediate accessibility prompts.
+
 ## 1.3.8
 
 - Added a one-time notice for existing users about optional system-bar accessibility access.

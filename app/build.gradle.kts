@@ -12,8 +12,8 @@ android {
         applicationId = "cz.darken.app"
         minSdk = 31
         targetSdk = 34
-        versionCode = 24
-        versionName = "1.3.8"
+        versionCode = 25
+        versionName = "1.3.8.1"
 
         vectorDrawables {
             useSupportLibrary = true

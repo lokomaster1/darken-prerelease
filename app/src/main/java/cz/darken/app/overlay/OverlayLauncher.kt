@@ -20,10 +20,10 @@ object OverlayLauncher {
     fun canStart(context: Context): Boolean =
         PermissionIntents.canDrawOverlays(context)
 
-    fun start(context: Context, dimLevel: Int? = null) {
-        OverlayStateStore.starting()
+    fun start(context: Context, dimLevel: Int? = null, widgetTintSlot: String? = null) {
+        OverlayStateStore.starting(widgetTintSlot)
         try {
-            OverlayService.start(context, dimLevel)
+            OverlayService.start(context, dimLevel, widgetTintSlot)
         } catch (error: RuntimeException) {
             OverlayStateStore.stopped()
             throw error
@@ -38,8 +38,9 @@ object OverlayLauncher {
         OverlayService.stopForScheduledShutdown(context)
     }
 
-    fun toggle(context: Context): ToggleResult {
-        if (isOverlayRunning()) {
+    fun toggle(context: Context, widgetTintSlot: String? = null): ToggleResult {
+        val state = OverlayStateStore.state.value
+        if (state.isRunning && (widgetTintSlot == null || state.widgetTintSlot == widgetTintSlot)) {
             stop(context)
             return ToggleResult.Stopped
         }
@@ -47,7 +48,7 @@ object OverlayLauncher {
             openMainActivityForPermissions(context)
             return ToggleResult.NeedPermissions
         }
-        start(context)
+        start(context, widgetTintSlot = widgetTintSlot)
         return ToggleResult.Started
     }
 

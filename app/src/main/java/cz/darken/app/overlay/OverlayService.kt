@@ -33,6 +33,7 @@ class OverlayService : Service() {
     private data class Command(val intent: Intent?, val startId: Int)
     private val commands = Channel<Command>(Channel.UNLIMITED)
     private val window = DimmingWindow(this)
+    private var widgetTintSlot: String? = null
     private var currentDimLevel: Int = PreferencesRepository.FALLBACK_DEFAULT
     private var pressedCellId: Int? = null
     private var highlightPhase = OverlayNotificationFactory.HighlightPhase.NONE
@@ -123,7 +124,14 @@ class OverlayService : Service() {
             else -> {
                 val level = intent?.getIntExtra(EXTRA_DIM_LEVEL, settings.defaultDimLevel)
                     ?: settings.defaultDimLevel
+                val previousSlot = widgetTintSlot
+                widgetTintSlot = intent?.getStringExtra(EXTRA_WIDGET_TINT_SLOT)
+                    ?.takeIf { it in settings.widgetTintBySlot }
+                val wasShowing = window.isShowing
                 ensureOverlay(level)
+                if (wasShowing && window.isShowing && previousSlot != widgetTintSlot) {
+                    OverlayUiSync.notifyOverlayStateChanged(this)
+                }
                 if (window.isShowing) startForeground(NOTIFICATION_ID, buildNotification())
                 return
             }
@@ -167,7 +175,7 @@ class OverlayService : Service() {
         val starting = !window.isShowing
         currentDimLevel = dimLevel.coerceIn(PreferencesRepository.MIN_DIM, PreferencesRepository.MAX_DIM)
         if (!renderOverlay()) return
-        OverlayStateStore.active(currentDimLevel)
+        OverlayStateStore.active(currentDimLevel, widgetTintSlot)
         if (starting) OverlayUiSync.notifyOverlayStateChanged(this)
     }
 
@@ -182,7 +190,8 @@ class OverlayService : Service() {
 
     private fun renderOverlay(): Boolean {
         val alpha = OverlayOpacity.alpha(currentDimLevel, suspended = previewSuspended)
-        if (window.render(settings.tintArgb, alpha)) return true
+        val tint = widgetTintSlot?.let(settings.widgetTintBySlot::get) ?: settings.tintArgb
+        if (window.render(tint, alpha)) return true
         tearDown()
         return false
     }
@@ -281,6 +290,7 @@ class OverlayService : Service() {
         const val ACTION_UPDATE = "cz.darken.app.overlay.UPDATE"
         const val ACTION_ADJUST = "cz.darken.app.overlay.ADJUST"
         const val ACTION_EXIT_APP = "cz.darken.app.overlay.EXIT_APP"
+        private const val EXTRA_WIDGET_TINT_SLOT = "widget_tint_slot"
         const val EXTRA_DIM_LEVEL = "dim_level"
         const val EXTRA_DELTA = "delta"
         const val EXTRA_PRESSED_CELL = "pressed_cell"
@@ -288,9 +298,10 @@ class OverlayService : Service() {
         private const val HIGHLIGHT_PRESS_MS = 90L
         private const val HIGHLIGHT_FADE_MS = 120L
 
-        fun start(context: Context, dimLevel: Int?) {
+        fun start(context: Context, dimLevel: Int?, widgetTintSlot: String? = null) {
             val intent = Intent(context, OverlayService::class.java).apply {
                 if (dimLevel != null) putExtra(EXTRA_DIM_LEVEL, dimLevel)
+                if (widgetTintSlot != null) putExtra(EXTRA_WIDGET_TINT_SLOT, widgetTintSlot)
             }
             context.startForegroundService(intent)
         }
