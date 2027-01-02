@@ -1,6 +1,5 @@
 package cz.darken.app.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -182,6 +181,7 @@ fun MainScreen(
             ) {
                 ExitSection(onExitApp = onExitApp)
                 BottomBar(
+                    importantPermissionsGranted = canDrawOverlays && batteryUnrestricted,
                     onOpenPermissions = onOpenPermissions,
                     onOpenSettings = onOpenSettings,
                     onOpenTimer = onOpenTimer,
@@ -201,6 +201,7 @@ fun MainScreen(
 
 @Composable
 private fun BottomBar(
+    importantPermissionsGranted: Boolean,
     onOpenPermissions: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenTimer: () -> Unit,
@@ -212,19 +213,18 @@ private fun BottomBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OutlinedButton(
+        TextButton(
             onClick = onOpenPermissions,
             modifier = Modifier
                 .weight(1f, fill = false)
                 .heightIn(min = 48.dp),
             shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, DarkenPalette.Gold.copy(alpha = 0.65f)),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         ) {
             Text(
                 text = stringResource(R.string.manage_permissions),
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkenPalette.Gold,
+                color = if (importantPermissionsGranted) DarkenPalette.TextMuted else DarkenPalette.Gold,
             )
         }
         Row(

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.8.2
+
+- Compact the system permissions dialog and make each permission section tappable, including its description.
+- Show a single special access guide link below App info and use the gold accent for Close.
+- Remove the border from Manage permissions and mute its label once overlay access and the battery exemption are granted.
+
 ## 1.3.8.1
 
 - Added Darken 2 and Darken 3 home screen widgets for their respective color presets.

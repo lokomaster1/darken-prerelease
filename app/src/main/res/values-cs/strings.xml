@@ -30,7 +30,7 @@
     <string name="system_bars_title">Ztmavit i systémové lišty</string>
     <string name="system_bars_hint">Využívá volitelnou službu zpřístupnění. Vypnutím této volby vypnete i službu.</string>
     <string name="system_bars_permission">Zpřístupnění</string>
-    <string name="system_bars_permission_hint">• Volitelné nastavení pro překrytí systémových prvků, lišt a tlačítek.\n• Vyžaduje také speciální přístup v nastavení Androidu.</string>
+    <string name="system_bars_permission_hint">- Volitelné nastavení pro překrytí systémových prvků, lišt a tlačítek.\n- Vyžaduje také speciální přístup v nastavení Androidu.</string>
     <string name="system_bars_description">Rozšíří filtr na stavovou a navigační lištu. Služba nečte obsah obrazovky, nepořizuje snímky ani neovládá jiné aplikace.</string>
     <string name="system_bars_fallback">Systémové lišty se nepodařilo překrýt. Používá se běžný filtr.</string>
     <string name="settings_auto_start">Automaticky zapnout při otevření aplikace</string>
@@ -66,7 +66,6 @@
 
     <string name="manage_permissions">Spravovat oprávnění</string>
     <string name="permissions_dialog_title">Systémová oprávnění</string>
-    <string name="permissions_dialog_hint">Klepněte na položku pro otevření nastavení. Stav se obnoví po návratu do tohoto okna.</string>
     <string name="permissions_dialog_close">Zavřít</string>
     <string name="permission_status_ok">OK</string>
     <string name="permission_status_needed">potřeba</string>

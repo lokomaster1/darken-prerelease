@@ -1,0 +1,3 @@
+- Compact the system permissions dialog and make each permission section tappable, including its description.
+- Show a single special access guide link below App info and use the gold accent for Close.
+- Remove the border from Manage permissions and mute its label once overlay access and the battery exemption are granted.
